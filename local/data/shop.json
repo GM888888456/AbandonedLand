@@ -1,0 +1,13 @@
+{
+  "shop_name": "鬼店",
+  "keeper_quote": "铜钱带来，宝贝带来——童叟无欺。",
+  "stock": [
+    "it_lingzhi",
+    "it_taibai",
+    "it_youhun",
+    "it_hehuan",
+    "it_xuantie",
+    "it_yangxiang",
+    "it_tongqian"
+  ]
+}

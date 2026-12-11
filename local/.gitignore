@@ -1,0 +1,7 @@
+# Python 运行产物
+__pycache__/
+*.py[cod]
+
+# 存档内容不入库（目录结构由 saves/.gitkeep 保留）
+saves/*.json
+saves/*.tmp

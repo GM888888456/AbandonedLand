@@ -1,0 +1,33 @@
+{
+  "skills": [
+    { "id": "sk_thunder", "name": "五雷正法", "energy_cost": 40,
+      "desc": "召唤五雷，对全体敌人造成 45 点伤害",
+      "effect": { "type": "damage_all", "value": 45 },
+      "unlock": null },
+
+    { "id": "sk_ice", "name": "玄冰冰棺", "energy_cost": 35,
+      "desc": "冻结全体敌人 2 回合",
+      "effect": { "type": "freeze", "value": 2, "target": "all" },
+      "unlock": { "type": "player_level", "value": 2 } },
+
+    { "id": "sk_heal", "name": "回春妙手", "energy_cost": 30,
+      "desc": "恢复 40 点生命",
+      "effect": { "type": "heal", "value": 40 },
+      "unlock": { "type": "levels_cleared", "value": 3 } },
+
+    { "id": "sk_wind", "name": "疾风步", "energy_cost": 20,
+      "desc": "抽 2 张符咒",
+      "effect": { "type": "draw", "value": 2 },
+      "unlock": { "type": "player_level", "value": 3 } },
+
+    { "id": "sk_gold", "name": "财神赐福", "energy_cost": 25,
+      "desc": "本场战斗铜钱获取 +30%",
+      "effect": { "type": "copper_mult", "value": 0.3 },
+      "unlock": { "type": "levels_cleared", "value": 5 } },
+
+    { "id": "sk_storm", "name": "风雷劫", "energy_cost": 60,
+      "desc": "引动风雷，对全体敌人造成 70 点伤害",
+      "effect": { "type": "damage_all", "value": 70 },
+      "unlock": { "type": "player_level", "value": 4 } }
+  ]
+}

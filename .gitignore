@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 运行时存档（保留目录占位）
+local/saves/*.json
+!local/saves/.gitkeep
+
+# 系统
+.DS_Store
+Thumbs.db

@@ -1,0 +1,43 @@
+{
+  "items": [
+    { "id": "it_lingzhi", "name": "百年灵芝", "realm": "yang", "price": 100, "limit": 3, "shop": true,
+      "effects": { "hp_add": 25 },
+      "desc": "阳气充盈的灵草，生命上限 +25" },
+
+    { "id": "it_taibai", "name": "太白参芽", "realm": "yang", "price": 120, "limit": 3, "shop": true,
+      "effects": { "atk_mult": 0.10 },
+      "desc": "服之符咒更烈，符咒伤害 +10%" },
+
+    { "id": "it_youhun", "name": "幽魂玉", "realm": "yin", "price": 140, "limit": 2, "shop": true,
+      "effects": { "energy_mult": 0.15 },
+      "desc": "纳魂之玉，元素能量获取 +15%" },
+
+    { "id": "it_hehuan", "name": "合欢露", "realm": "yang", "price": 90, "limit": 1, "shop": true,
+      "effects": { "hand_add": 1 },
+      "desc": "凝神静气，手牌上限 +1" },
+
+    { "id": "it_xuantie", "name": "玄铁髓", "realm": "yang", "price": 160, "limit": 2, "shop": true,
+      "effects": { "skill_mult": 0.20 },
+      "desc": "天书之力增幅，天书技能威力 +20%" },
+
+    { "id": "it_yangxiang", "name": "养魂香", "realm": "yin", "price": 110, "limit": 2, "shop": true,
+      "effects": { "hp_add": 15, "energy_mult": 0.10 },
+      "desc": "安神养魂，生命上限 +15，能量获取 +10%" },
+
+    { "id": "it_tongqian", "name": "前朝铜钱木", "realm": "yang", "price": 130, "limit": 2, "shop": true,
+      "effects": { "copper_mult": 0.20 },
+      "desc": "聚宝之木，铜钱获取 +20%" },
+
+    { "id": "it_polu", "name": "破炉砂", "realm": "yang", "price": 0, "limit": 99, "shop": false,
+      "effects": { "atk_mult": 0.08 },
+      "desc": "战场掉落的残砂（阴阳两界收集），符咒伤害 +8%" },
+
+    { "id": "it_yinjing", "name": "阴晶", "realm": "yin", "price": 0, "limit": 99, "shop": false,
+      "effects": { "energy_mult": 0.12 },
+      "desc": "阴界结晶（阴阳两界收集），能量获取 +12%" },
+
+    { "id": "it_minghun", "name": "冥魂露", "realm": "yin", "price": 0, "limit": 99, "shop": false,
+      "effects": { "skill_mult": 0.10 },
+      "desc": "阴界露水（阴阳两界收集），天书威力 +10%" }
+  ]
+}
