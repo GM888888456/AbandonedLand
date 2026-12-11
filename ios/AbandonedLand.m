@@ -126,6 +126,8 @@ static void ALSaveDict(NSDictionary *d) {
 @property (nonatomic, assign) NSInteger materials;   // 材料
 @property (nonatomic, assign) NSInteger unlocked;    // 已解锁关卡
 @property (nonatomic, strong) NSMutableDictionary *upgrades; // dmg/energy/life 等级
+@property (nonatomic, copy) NSString *roleName;                 // 角色名（可修改，非写死）
+@property (nonatomic, copy) void(^onRenameRequest)(void);       // 请求改名（VC 弹输入框）
 
 // 战斗状态
 @property (nonatomic, assign) NSInteger stageIdx;    // 当前战斗关卡
@@ -157,6 +159,7 @@ static void ALSaveDict(NSDictionary *d) {
         self.enemies = [NSMutableArray array];
         self.hand = [NSMutableArray array];
         self.upgrades = [NSMutableDictionary dictionary];
+        self.roleName = @"修法者";
         NSDictionary *sv = ALLoadSave();
         if (sv) {
             self.coins     = [sv[@"coins"] integerValue];
@@ -166,6 +169,8 @@ static void ALSaveDict(NSDictionary *d) {
             if ([up isKindOfClass:[NSDictionary class]]) {
                 self.upgrades = [NSMutableDictionary dictionaryWithDictionary:up];
             }
+            id rn = sv[@"roleName"];
+            if ([rn isKindOfClass:[NSString class]] && [rn length]) self.roleName = rn;
         }
         if (self.unlocked < 1 || self.unlocked > kMaxStage) self.unlocked = 1;
         self.stageIdx = self.unlocked;
@@ -182,7 +187,14 @@ static void ALSaveDict(NSDictionary *d) {
     ALSaveDict(@{@"coins": @(self.coins),
                  @"materials": @(self.materials),
                  @"stage": @(self.unlocked),
+                 @"roleName": self.roleName.length ? self.roleName : @"修法者",
                  @"upgrades": [self.upgrades copy]});
+}
+
+- (void)applyRoleName:(NSString *)n {
+    self.roleName = (n.length ? n : @"修法者");
+    [self saveGame];
+    if (self.mode == 0) [self setupTitle];
 }
 
 - (NSInteger)upLevel:(NSString *)key {
@@ -305,8 +317,17 @@ static void ALSaveDict(NSDictionary *d) {
     flavor.position = CGPointMake(w / 2, h * 0.55);
     [self addChild:flavor];
 
+    SKLabelNode *role = [SKLabelNode labelNodeWithFontNamed:@"Helvetica"];
+    role.text = [NSString stringWithFormat:@"修法者「%@」", self.roleName.length ? self.roleName : @"修法者"];
+    role.fontSize = 16;
+    role.fontColor = [SKColor colorWithRed:0.78 green:0.72 blue:0.55 alpha:1];
+    role.position = CGPointMake(w / 2, h * 0.49);
+    [self addChild:role];
+
     [self makeButtonWithName:@"btn_new" text:@"新的旅程" x:w / 2 y:h * 0.42 w:200
                        color:[SKColor colorWithRed:0.35 green:0.12 blue:0.12 alpha:1] fontSize:18];
+    [self makeButtonWithName:@"btn_rename" text:@"改名" x:w / 2 y:h * 0.24 w:120
+                       color:[SKColor colorWithRed:0.20 green:0.20 blue:0.22 alpha:1] fontSize:14];
     [self makeButtonWithName:@"btn_continue"
                         text:[NSString stringWithFormat:@"继续旅程 · 第 %ld 关", (long)self.unlocked]
                         x:w / 2 y:h * 0.32 w:200
@@ -1000,6 +1021,8 @@ static void ALSaveDict(NSDictionary *d) {
                 [self newGame];
             } else if ([btn isEqualToString:@"btn_continue"]) {
                 [self startBattleWithStage:self.unlocked];
+            } else if ([btn isEqualToString:@"btn_rename"]) {
+                if (self.onRenameRequest) self.onRenameRequest();
             }
             break;
         }
@@ -1053,7 +1076,9 @@ static void ALSaveDict(NSDictionary *d) {
 // ============================================================================
 // ViewController：创建 SKView 并呈现场景
 // ============================================================================
-@interface GameViewController : UIViewController
+@interface GameViewController : UIViewController <UITextFieldDelegate>
+@property (nonatomic, strong) GameScene *scene;
+@property (nonatomic, strong) UITextField *nameField;
 @end
 
 @implementation GameViewController
@@ -1064,7 +1089,41 @@ static void ALSaveDict(NSDictionary *d) {
     self.view = sv;
     GameScene *scene = [[GameScene alloc] initWithSize:sv.bounds.size];
     scene.scaleMode = SKSceneScaleModeAspectFill;
+    self.scene = scene;
+    __weak typeof(self) ws = self;
+    scene.onRenameRequest = ^{ [ws showNameField]; };
     [sv presentScene:scene];
+    [self setupNameField];
+}
+
+- (void)setupNameField {
+    CGSize b = [UIScreen mainScreen].bounds.size;
+    UITextField *tf = [[UITextField alloc] initWithFrame:CGRectMake(b.width/2 - 150, b.height/2 - 28, 300, 56)];
+    tf.hidden = YES;
+    tf.borderStyle = UITextBorderStyleRoundedRect;
+    tf.placeholder = @"输入角色名";
+    tf.font = [UIFont systemFontOfSize:20];
+    tf.textColor = [UIColor whiteColor];
+    tf.backgroundColor = [UIColor colorWithWhite:0.12 alpha:0.96];
+    tf.keyboardAppearance = UIKeyboardAppearanceDark;
+    tf.returnKeyType = UIReturnKeyDone;
+    tf.autocorrectionType = UITextAutocorrectionTypeNo;
+    tf.delegate = self;
+    [self.view addSubview:tf];
+    self.nameField = tf;
+}
+
+- (void)showNameField {
+    self.nameField.text = self.scene.roleName;
+    self.nameField.hidden = NO;
+    [self.nameField becomeFirstResponder];
+}
+
+- (BOOL)textFieldShouldReturn:(UITextField *)tf {
+    [self.scene applyRoleName:tf.text];
+    tf.hidden = YES;
+    [tf resignFirstResponder];
+    return YES;
 }
 
 - (BOOL)prefersStatusBarHidden {
