@@ -56,3 +56,24 @@
 - 可重签名 IPA：**无（0 个来源）**。
 - 第三方介绍：多为 D 级，个别待验证。
 - **不将任何网页介绍或下载按钮当作有效 IPA**（计划书特别指令 5）。
+---
+
+## 补充：穷尽搜索结论 + 即用版交付（2026-12-12）
+
+### 砸壳/MOD IPA 来源穷尽搜索（兜底前榨干）
+| 源 | 结果 |
+|---|---|
+| archive.org | `遗弃之地` 106 条皆视频/播客元数据；`com.hortor.yqzd` **0 命中**；无 IPA |
+| ipaomtk.com | 仅命中导航栏，**无该游戏** |
+| appdb.to | **0 命中** |
+| so.com/360 | **0 结果** |
+| 夸克网盘（BV1Q7CozuEug 公开链 `pan.quark.cn/s/7b27516eb6e2`，备 `853c8118be10`） | 1.26GB 整合 zip 内含公益版；**直下接口 401/403，需夸克账号"先存自己网盘再下载"** |
+| B站公益版视频×6 | BV1Q7CozuEug/BV1ipCJz3Ewu/BV1coCYzxEEJ/BV1uVCEzbEQP/BV16mkazUER8/BV1DmJC6ZES2；多数链接在**三连/私信** |
+
+**结论**：authentic 公益版砸壳包客观存在（夸克 zip + 公益版视频），但下载需夸克账号转存或 B站私信；匿名直链不可得。
+
+### 即用版交付（穷尽后的合理兜底）
+- **yqzd-single 单机自嗨版封装 IPA**：`/data/ios-build/out-yqzd/AbandonedLand.ipa`（383MB）
+- GitHub Release：`AbandonedLand` 仓库 `yqzd-mod-v1` → `AbandonedLand_yqzd_mod.ipa`
+- 内容：完整游戏（810MB 资源/4365 贴图/123 模块）+ GM后台菜单/无限内购/全解锁/属性编辑 + bundle `com.hortor.yqzd` + arm64 + ldid 签名
+- 安装：Sideloadly / TrollStore / AltStore 直接装，离线可玩
